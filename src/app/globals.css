@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="warm-light"] {
+  --mm-bg: #fffbf2;
+  --mm-bg-alt: #fff4dc;
+  --mm-surface: #ffffff;
+  --mm-heading: #0b1f3a;
+  --mm-body: #1f2a3d;
+  --mm-muted: #5b6577;
+  --mm-accent: #9a6c12;
+  --mm-accent-bright: #c9962b;
+  --mm-accent-soft: #f3d58a;
+  --mm-cta: #167a33;
+  --mm-cta-soft: #e6f5ea;
+  --mm-on-cta: #ffffff;
+  --mm-btn: #0b1f3a;
+  --mm-on-btn: #ffffff;
+  --mm-border: rgba(201, 150, 43, 0.28);
+  --mm-shadow: 0 12px 32px -12px rgba(201, 150, 43, 0.22), 0 4px 12px -4px rgba(11, 31, 58, 0.06);
+  --mm-pulse: rgba(22, 122, 51, 0.45);
+}
+
+[data-theme="dark-fintech"] {
+  --mm-bg: #0b1d32;
+  --mm-bg-alt: #0f243d;
+  --mm-surface: #142c46;
+  --mm-heading: #ffffff;
+  --mm-body: #b9c9d9;
+  --mm-muted: #9fb4ca;
+  --mm-accent: #66d9a5;
+  --mm-accent-bright: #20a875;
+  --mm-accent-soft: #20a875;
+  --mm-cta: #20a875;
+  --mm-cta-soft: #142c46;
+  --mm-on-cta: #0b1d32;
+  --mm-btn: #20a875;
+  --mm-on-btn: #0b1d32;
+  --mm-border: rgba(102, 217, 165, 0.24);
+  --mm-shadow: 0 16px 38px -14px rgba(0, 0, 0, 0.55), 0 4px 14px -4px rgba(32, 168, 117, 0.14);
+  --mm-pulse: rgba(102, 217, 165, 0.45);
+}
+
+@theme inline {
+  --color-warm-white: var(--mm-bg);
+  --color-cream-alt: var(--mm-bg-alt);
+  --color-surface: var(--mm-surface);
+  --color-navy: var(--mm-heading);
+  --color-navy-soft: var(--mm-body);
+  --color-muted-slate: var(--mm-muted);
+  --color-gold: var(--mm-accent);
+  --color-gold-accent: var(--mm-accent-bright);
+  --color-gold-light: var(--mm-accent-soft);
+  --color-green: var(--mm-cta);
+  --color-green-light: var(--mm-cta-soft);
+  --color-on-green: var(--mm-on-cta);
+  --color-btn-primary: var(--mm-btn);
+  --color-on-btn-primary: var(--mm-on-btn);
+  --color-ring-orange: #ff9f2e;
+  --color-ring-pink: #e8369b;
+
+  --font-sans: var(--font-inter), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-poppins), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
+  --font-hindi: var(--font-devanagari), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--mm-bg);
+  color: var(--mm-body);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--mm-bg);
+  color: var(--mm-body);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  color: var(--mm-heading);
+  letter-spacing: -0.015em;
+}
+
+.shadow-gold-soft {
+  box-shadow: var(--mm-shadow);
+}
+
+.ring-gradient-border {
+  background: linear-gradient(135deg, #ff9f2e 0%, #e8369b 100%);
+}
+
+@keyframes gentle-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 var(--mm-pulse);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(32, 168, 117, 0);
+  }
+}
+
+.animate-whatsapp-pulse {
+  animation: gentle-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbit-spin 26s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-spin 36s linear infinite reverse;
+}
+
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 5.2s ease-in-out infinite;
+}
+
+@keyframes shiny-sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.shiny-badge {
+  position: relative;
+  overflow: hidden;
+}
+
+.shiny-badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 100%
+  );
+  animation: shiny-sweep 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.notch-nav[data-notch-ready="true"] [data-notch-active="true"] {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-whatsapp-pulse,
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-float-gentle,
+  .shiny-badge::after {
+    animation: none;
+    display: none;
+  }
+}

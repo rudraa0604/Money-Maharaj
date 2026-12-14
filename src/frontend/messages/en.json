@@ -1,0 +1,478 @@
+{
+  "meta": {
+    "siteTitle": "Money Maharaj | Smart Investment, Better Future",
+    "siteDescription": "Mutual funds, share market support, gold & silver, health, life & general insurance, all CSC services, and Sahara Refund claim guidance."
+  },
+  "brand": {
+    "name": "Money Maharaj",
+    "tagline": "Invest | Grow | Prosper",
+    "subTagline": "Smart Investment • Better Future",
+    "legalName": "Complete Capital Market Consultancy Services",
+    "address": "Saidpur, District Ghazipur, Uttar Pradesh - 233304",
+    "workingHours": "Mon – Sat, 10:00 AM – 7:00 PM IST"
+  },
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "about": "About",
+    "contact": "Contact",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "disclaimer": "Disclaimer",
+    "enquiryCta": "Enquiry Form",
+    "enquiryShort": "Enquiry Form",
+    "whatsappCta": "Talk on WhatsApp",
+    "whatsappShort": "WhatsApp",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchLanguage": "Switch language"
+  },
+  "common": {
+    "enquiryFormCta": "Enquiry Form",
+    "talkOnWhatsapp": "Message on WhatsApp",
+    "seeServices": "See services",
+    "learnMore": "View details",
+    "backToServices": "Back to all services",
+    "howWeHelpTitle": "How We Help",
+    "whatAndWhyTitle": "What It Is & Why It Matters",
+    "serviceFaqTitle": "Frequently Asked Questions",
+    "noWebsitePayments": "This website does not take money or online investments. Guidance is provided after your enquiry or at our office.",
+    "workingHoursLabel": "Working Hours",
+    "officeAddressLabel": "Office Address",
+    "phoneWhatsappLabel": "Phone & WhatsApp",
+    "emailLabel": "Email ID",
+    "whatsappChannelLabel": "WhatsApp Channel",
+    "floatingEnquiryLabel": "Enquiry Form"
+  },
+  "hero": {
+    "badge": "Saidpur, Ghazipur • Callback in 24–72 Hours",
+    "headline": "Smart Investment. Better Future.",
+    "subline": "Mutual funds, shares, gold, insurance and all CSC services. One trusted place.",
+    "primaryCta": "Enquiry Form",
+    "channelCta": "Join WhatsApp Channel",
+    "secondaryCta": "See services",
+    "note": "Simple language guidance • No online payments • Team callback in 24–72 hours",
+    "imageAlt": "Money Maharaj strategic investment and financial growth illustration"
+  },
+  "trust": {
+    "title": "Registrations & Credentials (Placeholders — Verification Pending)",
+    "items": {
+      "amfi": "AMFI ARN-XXXXX",
+      "sebi": "SEBI Reg. No.: XXXXXXXX",
+      "irdai": "IRDAI POSP Code: XXXXXXXX",
+      "csc": "CSC VLE ID: XXXXXXXX"
+    }
+  },
+  "servicesSection": {
+    "eyebrow": "Our 8 Core Services",
+    "title": "Simple, Trusted Help for Every Financial & CSC Need",
+    "subtitle": "Scroll down to explore each service line by line — what it is, why it matters, and tap Enquiry Form for a callback within 24–72 hours."
+  },
+  "howItWorks": {
+    "eyebrow": "How It Works",
+    "title": "Get Started in 3 Easy Steps",
+    "steps": [
+      {
+        "step": "01",
+        "title": "Open Enquiry Form",
+        "description": "Tap 'Enquiry Form' on your chosen service — it opens with that service pre-selected."
+      },
+      {
+        "step": "02",
+        "title": "Share Basic Details",
+        "description": "Enter only your name, mobile number, city/district/state, and best call time (never PAN, Aadhaar, or OTP)."
+      },
+      {
+        "step": "03",
+        "title": "Callback in 24–72 Hours",
+        "description": "Our team will contact you within 24 to 72 hours with clear, simple-language guidance."
+      }
+    ]
+  },
+  "whyUs": {
+    "eyebrow": "Why Money Maharaj",
+    "title": "Built for Families, Shopkeepers, Farmers & First-Time Investors",
+    "points": [
+      {
+        "title": "Simple Hindi & English",
+        "description": "Clear, everyday explanations without confusing financial jargon."
+      },
+      {
+        "title": "Local Trust in Saidpur, Ghazipur",
+        "description": "Personal support tailored for families, senior citizens, and small-town investors."
+      },
+      {
+        "title": "All Services Under One Roof",
+        "description": "Demat support, mutual funds, gold & silver, insurance, CSC work, and Sahara Refund form help."
+      },
+      {
+        "title": "Privacy & Safety First",
+        "description": "We never ask for OTPs, passwords, PINs, PAN, Aadhaar, or card details online."
+      }
+    ]
+  },
+  "homeFaq": {
+    "eyebrow": "FAQ",
+    "title": "Frequently Asked Questions",
+    "items": [
+      {
+        "q": "Do I need to pay or invest money on this website?",
+        "a": "No. The Money Maharaj website never collects payments, bank details, or online investments. It only captures your basic enquiry so our team can call you."
+      },
+      {
+        "q": "Do you promise or guarantee returns?",
+        "a": "No. Market-linked investments do not carry guaranteed returns. We only provide process assistance and guidance, not investment tips or return promises."
+      },
+      {
+        "q": "When will your team contact me after submitting the Enquiry Form?",
+        "a": "Our team will contact you within 24 to 72 hours during working hours (Monday to Saturday, 10:00 AM to 7:00 PM IST)."
+      },
+      {
+        "q": "Should I enter OTP, PAN, or Aadhaar details in the form?",
+        "a": "Never. Do not enter OTP, password, PIN, PAN, Aadhaar, or card details in the form. We only ask for your name, mobile, district/state, and preferred call time."
+      }
+    ]
+  },
+  "finalCta": {
+    "title": "Submit Your Enquiry in 30 Seconds",
+    "subtitle": "Fill in the simple Enquiry Form and our team will contact you within 24 to 72 hours.",
+    "button": "Open Enquiry Form"
+  },
+  "footer": {
+    "description": "One trusted place where Indian families and first-time investors get clear, simple service guidance.",
+    "quickLinksTitle": "Quick Links",
+    "registrationsTitle": "Registrations (Placeholders)",
+    "disclaimerTitle": "Important Risk Disclaimer",
+    "disclaimerEn": "Mutual fund investments are subject to market risks. Read all scheme related documents carefully. Past performance is not indicative of future returns. Insurance is the subject matter of solicitation.",
+    "disclaimerHi": "म्यूचुअल फंड निवेश बाज़ार जोखिमों के अधीन हैं। योजना से जुड़े सभी दस्तावेज़ ध्यान से पढ़ें। पिछला प्रदर्शन भविष्य के रिटर्न का संकेत नहीं है। बीमा अनुरोध का विषय है।",
+    "copyright": "All rights reserved."
+  },
+  "services": {
+    "share-market": {
+      "title": "Share Market",
+      "short": "Open your demat account and get help with share market trading.",
+      "badge": "Demat & Trading Support",
+      "overview": "Getting started in the share market begins with a properly set up demat and trading account. We help you understand the onboarding steps and platform basics in simple terms.",
+      "whatQuestion": "What is the Share Market?",
+      "whatAnswer": "It is a regulated marketplace where listed companies offer shares and individuals can buy or sell securities through a Demat and trading account.",
+      "whyQuestion": "Why understand the Share Market?",
+      "whyAnswer": "Learning account setup, KYC steps, and market risk basics helps first-time investors stay disciplined and avoid mistakes. (No stock tips or guaranteed returns.)",
+      "howWeHelp": [
+        "Assistance with opening a demat and trading account",
+        "Guidance on standard KYC checklists and account setup",
+        "Simple-language help for everyday account questions"
+      ],
+      "safetyNote": "Equity investments are subject to market risks. We do not provide stock tips or promise any returns.",
+      "faqs": [
+        {
+          "q": "How do I start opening a demat account?",
+          "a": "Tap Talk on WhatsApp and our team will guide you during working hours. Please do not upload sensitive documents on the website."
+        },
+        {
+          "q": "Do you offer stock tips or guaranteed return plans?",
+          "a": "No. We never give return promises or stock tips. We only help with account setup and service guidance."
+        }
+      ]
+    },
+    "mutual-funds": {
+      "title": "Mutual Funds and SIP",
+      "short": "Start SIP and invest in mutual funds the easy way.",
+      "badge": "SIP & Mutual Fund Support",
+      "overview": "Systematic Investment Plans (SIPs) help families build regular saving habits step by step. We help you understand scheme documents and onboarding procedures clearly.",
+      "whatQuestion": "What are Mutual Funds & SIP?",
+      "whatAnswer": "A mutual fund pools money across diversified assets managed under rules by professionals, while an SIP lets you invest a fixed small amount each month.",
+      "whyQuestion": "Why consider Mutual Funds & SIP?",
+      "whyAnswer": "They help families build a steady monthly saving discipline and follow clear scheme documentation for long-term goals. Subject to market risks.",
+      "howWeHelp": [
+        "Guidance to start a mutual fund account or SIP",
+        "Help reading and understanding scheme-related documents",
+        "Support with nominee and KYC update steps"
+      ],
+      "safetyNote": "Mutual fund investments are subject to market risks. Read all scheme related documents carefully.",
+      "faqs": [
+        {
+          "q": "Are mutual fund returns guaranteed?",
+          "a": "No. Mutual funds are subject to market risks, and past performance is not indicative of future returns."
+        },
+        {
+          "q": "How can I learn about the SIP process?",
+          "a": "Tap Talk on WhatsApp to connect with our team in Hindi or English."
+        }
+      ]
+    },
+    "gold-silver": {
+      "title": "Gold and Silver Investment",
+      "short": "Invest in gold and silver with proper guidance.",
+      "badge": "Gold & Silver Guidance",
+      "overview": "Gold and silver hold timeless importance for Indian households. We help explain transparent options and account procedures clearly.",
+      "whatQuestion": "What is Gold & Silver Investment?",
+      "whatAnswer": "Holding or investing in gold and silver via regulated digital or structured avenues in addition to traditional jewellery for household diversification.",
+      "whyQuestion": "Why understand Gold & Silver options?",
+      "whyAnswer": "Understanding purity standards, storage safety, and transparent formats helps families choose wisely within their budget. Prices fluctuate with markets.",
+      "howWeHelp": [
+        "Clear explanation of standard gold and silver investment routes",
+        "Support with account and KYC procedures",
+        "Patient, easy-to-follow guidance for families"
+      ],
+      "safetyNote": "Gold and silver prices fluctuate with market conditions. No returns are guaranteed.",
+      "faqs": [
+        {
+          "q": "Can I buy gold or silver directly on this website?",
+          "a": "No. This site does not accept payments. Please talk with our team on WhatsApp for guidance."
+        }
+      ]
+    },
+    "health-insurance": {
+      "title": "Health Insurance",
+      "short": "Protect your family from big hospital bills.",
+      "badge": "Family Health Cover",
+      "overview": "Unexpected hospital bills can strain family savings. We help you understand health policy terms, waiting periods, and hospital network details in plain language.",
+      "whatQuestion": "What is Health Insurance?",
+      "whatAnswer": "A protection policy that helps cover hospitalisation, medical tests, and treatment bills during illness or medical emergencies.",
+      "whyQuestion": "Why is Health Insurance important?",
+      "whyAnswer": "One major hospital bill can drain years of family savings. Understanding cashless hospital networks and policy cover limits protects your household.",
+      "howWeHelp": [
+        "Explaining policy features, waiting periods, and coverage terms clearly",
+        "Guidance on cashless hospital networks and family floater options",
+        "Support with renewals and documentation steps"
+      ],
+      "safetyNote": "Insurance is the subject matter of solicitation. Read policy terms carefully before choosing cover.",
+      "faqs": [
+        {
+          "q": "What should we check before choosing health insurance?",
+          "a": "Always check room rent limits, waiting periods, and nearby network hospitals. Our team can explain these terms on WhatsApp."
+        }
+      ]
+    },
+    "life-insurance": {
+      "title": "Life Insurance",
+      "short": "Give your family financial security.",
+      "badge": "Family Financial Protection",
+      "overview": "Life insurance helps protect your family's financial stability during uncertain times. We help explain protection options and policy rules clearly.",
+      "whatQuestion": "What is Life Insurance?",
+      "whatAnswer": "A financial protection contract designed to provide monetary support to your family and dependents in case of an unforeseen event.",
+      "whyQuestion": "Why is Life Insurance essential?",
+      "whyAnswer": "It helps ensure your family's household expenses, education needs, and daily security remain protected even when the primary earner is no longer around.",
+      "howWeHelp": [
+        "Clear guidance on term and life protection policy structures",
+        "Help with nominee details and policy servicing steps",
+        "Transparent walkthrough of policy terms and premium schedules"
+      ],
+      "safetyNote": "Insurance is the subject matter of solicitation. All benefits and claims are subject to policy terms.",
+      "faqs": [
+        {
+          "q": "Can our team explain policy documents in Hindi?",
+          "a": "Yes, our team supports both Hindi and English via WhatsApp and at our Saidpur office."
+        }
+      ]
+    },
+    "general-insurance": {
+      "title": "General Insurance",
+      "short": "Motor, home, travel and more, all in one place.",
+      "badge": "Motor, Home & Travel Cover",
+      "overview": "Protect vehicles, shops, homes, and travel plans with appropriate general insurance coverage. We assist with new policies and timely renewals.",
+      "whatQuestion": "What is General Insurance?",
+      "whatAnswer": "Non-life policies that help cover accidental damage, theft, or loss involving your bike, car, shop, home, or travel plans.",
+      "whyQuestion": "Why get General Insurance?",
+      "whyAnswer": "It protects everyday assets from sudden repair or loss costs and helps vehicle owners stay compliant with mandatory motor insurance rules.",
+      "howWeHelp": [
+        "Two-wheeler, car, and commercial vehicle insurance support",
+        "Shop, home, and travel cover guidance",
+        "Help with hassle-free policy renewal steps"
+      ],
+      "safetyNote": "Insurance is the subject matter of solicitation. Read exclusions and terms carefully.",
+      "faqs": [
+        {
+          "q": "Can I get help with motor insurance renewal?",
+          "a": "Yes. Tap Talk on WhatsApp and our team will guide you on the next steps."
+        }
+      ]
+    },
+    "csc-services": {
+      "title": "CSC Services (A to Z)",
+      "short": "PAN card and all CSC services from A to Z.",
+      "badge": "Common Service Centre Support",
+      "overview": "Local, reliable assistance for PAN card applications, corrections, and everyday Common Service Centre (CSC) digital and citizen services.",
+      "whatQuestion": "What are CSC Services?",
+      "whatAnswer": "Common Service Centre (CSC) support provides local access to PAN card applications, corrections, certificates, and authorised Digital India citizen services.",
+      "whyQuestion": "Why use guided CSC help?",
+      "whyAnswer": "Checking the right document list and submitting accurate details locally saves time and reduces avoidable form rejections.",
+      "howWeHelp": [
+        "PAN card new application and correction guidance",
+        "Assistance with A-to-Z CSC citizen portal tasks",
+        "Clear checklist of documents required before visiting"
+      ],
+      "safetyNote": "Never send PAN, Aadhaar, or OTP numbers on WhatsApp or this website. Official steps are completed through authorised channels.",
+      "faqs": [
+        {
+          "q": "Should I share my PAN or Aadhaar number in WhatsApp chat?",
+          "a": "No. For your safety, never share PAN, Aadhaar, bank details, or OTPs on chat. Our bot only asks for your name, city, and preferred call time."
+        }
+      ]
+    },
+    "sahara-refund": {
+      "title": "Sahara Refund Help",
+      "short": "We help you fill the Sahara refund claim form on the official government CRCS-Sahara Refund portal. The government claim is free.",
+      "badge": "CRCS-Sahara Portal Claim Guidance",
+      "overview": "We help you fill the Sahara refund claim form on the official government CRCS-Sahara Refund portal. The government claim is free.",
+      "whatQuestion": "What is Sahara Refund Help?",
+      "whatAnswer": "Step-by-step form-filling assistance on the official government CRCS-Sahara Refund portal so claim details are submitted accurately. The government claim is free.",
+      "whyQuestion": "Why take careful form-filling help?",
+      "whyAnswer": "Small mismatches or missing papers can delay verification. We only assist with portal form filling and do not promise any refund approval.",
+      "howWeHelp": [
+        "Clear step-by-step guidance for the official CRCS-Sahara Refund portal",
+        "Help organizing your claim form details accurately",
+        "Our team informs you of our service charges on WhatsApp before starting"
+      ],
+      "safetyNote": "The government claim on the official CRCS portal is free. We do not promise any refund approval or payout amount. Our team shares service charges transparently on WhatsApp before starting.",
+      "faqs": [
+        {
+          "q": "Do you guarantee a refund or specific payout amount?",
+          "a": "No. Claim verification and payout are solely handled by the official government process. We only assist with filling the claim form on the official CRCS-Sahara Refund portal, and the government claim is free."
+        },
+        {
+          "q": "Are service charges listed on the website?",
+          "a": "No. Our team informs you of any applicable service charges on WhatsApp before starting any work."
+        }
+      ]
+    }
+  },
+  "aboutPage": {
+    "title": "About Money Maharaj",
+    "subtitle": "Trusted, plain-language service guidance from Saidpur, Ghazipur",
+    "storyTitle": "Who We Are",
+    "storyBody": "Money Maharaj (legal name: Complete Capital Market Consultancy Services) serves families, shopkeepers, farmers, senior citizens, and first-time investors from Saidpur, District Ghazipur, Uttar Pradesh. Our goal is to make financial and CSC service processes easy to understand.",
+    "roleTitle": "What We Do & What We Don't",
+    "roleBody": "We assist with account setup processes, policy explanations, and official form assistance. We never collect money, investments, or sensitive credentials on this website, and we never promise guaranteed returns or refunds."
+  },
+  "contactPage": {
+    "title": "Contact Us",
+    "subtitle": "Submit our Enquiry Form (our team contacts you within 24–72 hours), message us on WhatsApp, or visit our Saidpur office.",
+    "whatsappTitle": "WhatsApp Number & Channel",
+    "whatsappBody": "You can message our official WhatsApp number directly or follow our WhatsApp Channel for updates.",
+    "whatsappChannelCta": "Join WhatsApp Channel",
+    "whatsappChannelPending": "WhatsApp Channel link coming soon",
+    "enquiryTitle": "Submit an Enquiry Form",
+    "enquiryBody": "Share your basic contact details (name, mobile, district, state, and preferred time) — our team will call within 24 to 72 hours.",
+    "mapCta": "Open in Google Maps"
+  },
+  "enquiryForm": {
+    "title": "Service Enquiry Form",
+    "subtitle": "Share basic details — our team will contact you within 24 to 72 hours.",
+    "closeLabel": "Close enquiry form",
+    "safetyWarning": "Safety reminder: Never enter PAN, Aadhaar number, OTP, password, or bank/card details.",
+    "otherService": "Other / General Enquiry",
+    "fields": {
+      "customerType": "Who are you?",
+      "service": "Service needed",
+      "name": "Full Name",
+      "phone": "Mobile Number (10 digits)",
+      "city": "City / Village",
+      "district": "District",
+      "state": "State",
+      "preferredTime": "Best time to contact",
+      "note": "Short Note (Optional)"
+    },
+    "placeholders": {
+      "name": "e.g. Ramesh Kumar",
+      "phone": "e.g. 9876543210",
+      "city": "e.g. Saidpur",
+      "district": "e.g. Ghazipur",
+      "state": "e.g. Uttar Pradesh",
+      "note": "Any question you would like to share..."
+    },
+    "customerTypes": {
+      "family": "Family / Individual",
+      "shopkeeper": "Shopkeeper / Business",
+      "farmer": "Farmer",
+      "senior_citizen": "Senior Citizen",
+      "salaried": "Salaried",
+      "student": "Student / First-time Investor",
+      "other": "Other"
+    },
+    "times": {
+      "morning": "Morning (10:00 AM – 1:00 PM)",
+      "afternoon": "Afternoon (1:00 PM – 4:00 PM)",
+      "evening": "Evening (4:00 PM – 7:00 PM)"
+    },
+    "consentText": "I agree to allow Money Maharaj (Complete Capital Market Consultancy Services) to save these details and contact me.",
+    "submitButton": "Submit Enquiry",
+    "submitting": "Submitting...",
+    "genericError": "Please check all required fields and consent.",
+    "successTitle": "Enquiry Received!",
+    "successMessage": "Thank you! Our team will contact you within 24 to 72 hours.",
+    "doneButton": "Close"
+  },
+  "privacyPage": {
+    "title": "Privacy Policy",
+    "subtitle": "Protecting your personal data is our top priority.",
+    "sections": [
+      {
+        "heading": "1. No Forms or Payments on This Website",
+        "body": "The public Money Maharaj website does not collect web forms, payments, or passwords. We use privacy-first, cookie-free analytics that stores only a daily hashed visitor token without saving IP addresses."
+      },
+      {
+        "heading": "2. Consent-First WhatsApp Collection (DPDP Principles)",
+        "body": "Our WhatsApp bot only saves your lead details (name, city/village, selected service, and preferred call time) after you explicitly choose 'Yes' to consent. Saying 'No' or sending 'STOP' stops data collection."
+      },
+      {
+        "heading": "3. Never Share Sensitive Credentials",
+        "body": "We never ask for PAN, Aadhaar, bank account, card numbers, OTPs, or passwords. If accidentally typed in chat, our system automatically redacts such patterns before storing messages."
+      },
+      {
+        "heading": "4. Retention & Deletion Rights",
+        "body": "Chat messages are automatically purged after 12 months and analytics events after 18 months. You may request deletion of your data anytime via our official WhatsApp or office."
+      }
+    ]
+  },
+  "disclaimerPage": {
+    "title": "Disclaimer & Compliance",
+    "subtitle": "Please read these important disclosures carefully before using our services.",
+    "sections": [
+      {
+        "heading": "Market Risk Disclosure",
+        "body": "Mutual fund and share market investments are subject to market risks. Read all scheme related documents carefully. Past performance is not indicative of future returns. We never offer investment tips or promise guaranteed returns."
+      },
+      {
+        "heading": "Insurance Disclosure",
+        "body": "Insurance is the subject matter of solicitation. Policy benefits, exclusions, and claims are governed solely by the respective insurer's terms."
+      },
+      {
+        "heading": "Sahara Refund Assistance",
+        "body": "We help you fill the claim form on the official government CRCS-Sahara Refund portal. The government claim is free. We do not promise any refund or payout amount. Our team shares service charges on WhatsApp before starting."
+      },
+      {
+        "heading": "No Website Transactions",
+        "body": "Complete Capital Market Consultancy Services (Money Maharaj) does not accept funds, investments, or confidential credentials through this website."
+      }
+    ]
+  },
+  "termsPage": {
+    "title": "Terms & Conditions",
+    "subtitle": "General terms governing the use of the Money Maharaj website and support services.",
+    "sections": [
+      {
+        "heading": "1. Informational Purpose Only",
+        "body": "This website exists solely to provide service information and connect visitors to our official WhatsApp support. No online investments, payments, or web forms are processed here."
+      },
+      {
+        "heading": "2. No Guaranteed Returns or Refunds",
+        "body": "Market-linked instruments fluctuate with market risk. We never offer stock tips, promised returns, or guaranteed government claim approvals."
+      },
+      {
+        "heading": "3. Credential Safety",
+        "body": "Users must never share OTPs, passwords, PINs, PAN, Aadhaar, or card numbers on this website or in WhatsApp chat."
+      },
+      {
+        "heading": "4. Governing Law",
+        "body": "Services offered by Complete Capital Market Consultancy Services (Saidpur, Ghazipur, Uttar Pradesh) are governed by applicable laws of India."
+      }
+    ]
+  },
+  "cookieBanner": {
+    "title": "Privacy & Cookie Notice",
+    "message": "We do not use advertising or tracking cookies — only your language preference is stored.",
+    "learnMore": "Read Privacy Policy",
+    "accept": "Got it"
+  }
+}

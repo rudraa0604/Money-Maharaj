@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js / build output
+.next/
+out/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Testing
+playwright-report/
+test-results/
+
+# Environment variables (never commit real secrets)
+.env*
+!.env.example
+
+# Vercel
+.vercel/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Local system-storage database (development / pre-Supabase)
+.local-data/
+
+# Original reference archive (canonical files live in docs/, supabase/, assets/)
+money-maharaj-docs/
+money-maharaj-docs.zip

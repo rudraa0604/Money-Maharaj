@@ -1,0 +1,35 @@
+#!/usr/bin/env sh
+set -eu
+
+# Money Maharaj pre-commit secret scan hook
+# 1. Run TruffleHog when available (Linux/macOS/allowed Windows environments)
+if command -v trufflehog >/dev/null 2>&1; then
+  echo "[pre-commit] Running trufflehog secret scan..."
+  trufflehog git file://. --since-commit HEAD --only-verified --fail || \
+    trufflehog filesystem --no-update --fail .
+else
+  echo "[pre-commit] Warning: trufflehog binary not found on PATH; running staged-diff fallback check."
+fi
+
+# 2. Fallback staged check: block .env files (except .env.example) and obvious secret patterns
+staged_files="$(git diff --cached --name-only --diff-filter=ACM)"
+if [ -z "$staged_files" ]; then
+  exit 0
+fi
+
+for f in $staged_files; do
+  case "$f" in
+    .env.example) ;;
+    .env|.env.*)
+      echo "[pre-commit] ERROR: Refusing to commit secret env file: $f"
+      exit 1
+      ;;
+  esac
+done
+
+if git diff --cached -U0 -- . ':!.githooks/pre-commit' | grep -E -q '^\+.*(SUPABASE_SERVICE_ROLE_KEY=.+|WHATSAPP_ACCESS_TOKEN=.+|WHATSAPP_APP_SECRET=.+|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|ghp_[A-Za-z0-9]{36}|AKIA[0-9A-Z]{16}|sk_live_[0-9a-zA-Z]{24})'; then
+  echo "[pre-commit] ERROR: Potential secret or private key detected in staged diff."
+  exit 1
+fi
+
+exit 0
