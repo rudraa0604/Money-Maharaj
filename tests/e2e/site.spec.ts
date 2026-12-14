@@ -247,14 +247,14 @@ test.describe("Money Maharaj Full Website Audit", () => {
     expect(bullVideo.status()).toBe(200);
 
     for (const imgName of [
-      "share-market.webp",
-      "mutual-funds.webp",
+      "share-market-v2.webp",
+      "mutual-funds-v2.webp",
       "gold-silver.webp",
       "health-insurance.webp",
-      "life-insurance-v2.webp",
-      "general-insurance.webp",
-      "csc-services.webp",
-      "sahara-refund.webp",
+      "life-insurance-v3.webp",
+      "general-insurance-v2.webp",
+      "csc-services-v2.webp",
+      "sahara-refund-v2.webp",
     ]) {
       const imgRes = await request.get(`/services/${imgName}`);
       expect(imgRes.status(), `Service image /services/${imgName}`).toBe(200);
