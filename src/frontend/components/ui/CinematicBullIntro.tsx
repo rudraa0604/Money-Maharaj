@@ -25,16 +25,13 @@ export function CinematicBullIntro() {
         ).matches;
         const conn = (
           navigator as Navigator & {
-            connection?: { saveData?: boolean; effectiveType?: string };
+            connection?: { saveData?: boolean };
           }
         ).connection;
-        const slowNet =
-          conn?.saveData ||
-          conn?.effectiveType === "slow-2g" ||
-          conn?.effectiveType === "2g";
+        const saveData = Boolean(conn?.saveData);
         const seen = window.sessionStorage.getItem(INTRO_SESSION_KEY);
 
-        if (reduced || slowNet || seen) {
+        if (reduced || saveData || seen) {
           setPhase("done");
           return;
         }
@@ -62,8 +59,15 @@ export function CinematicBullIntro() {
 
   useEffect(() => {
     if (phase === "playing") {
-      // Safety fallback in case autoplay is stalled or blocked
-      const safetyTimer = setTimeout(triggerReveal, 3600);
+      const vid = videoRef.current;
+      if (vid) {
+        vid.muted = true;
+        vid.defaultMuted = true;
+        vid.playsInline = true;
+        void vid.play().catch(() => {});
+      }
+      // Safety fallback in case autoplay is blocked by an in-app browser
+      const safetyTimer = setTimeout(triggerReveal, 4800);
       return () => clearTimeout(safetyTimer);
     }
     if (phase === "fading") {
@@ -106,7 +110,28 @@ export function CinematicBullIntro() {
         </div>
       </div>
 
-      {/* Trimmed bull running sequence: zoom top-left to crop out bottom-right watermark, stop at 2.6s before AI frames */}
+      {/* Ambient emerald glow + center brand fallback while mobile video buffers */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center bg-[radial-gradient(circle_at_center,rgba(32,168,117,0.22),transparent_60%)]"
+      >
+        <div className="flex flex-col items-center gap-3 text-center">
+          <span className="ring-gradient-border inline-flex h-16 w-16 items-center justify-center rounded-full p-0.5 shadow-lg">
+            <Image
+              src="/logo.png"
+              alt=""
+              width={64}
+              height={64}
+              className="h-full w-full rounded-full bg-white object-cover"
+            />
+          </span>
+          <p className="font-heading text-lg font-bold text-white">
+            {locale === "hi" ? "मनी महाराज" : "Money Maharaj"}
+          </p>
+        </div>
+      </div>
+
+      {/* Trimmed bull running sequence: centered crop, auto-reveals at 2.6s */}
       <div className="relative h-full w-full overflow-hidden">
         <video
           ref={videoRef}
@@ -114,7 +139,7 @@ export function CinematicBullIntro() {
           autoPlay
           muted
           playsInline
-          preload="metadata"
+          preload="auto"
           onTimeUpdate={(e) => {
             if (e.currentTarget.currentTime >= STOP_AT_SECONDS) {
               triggerReveal();
@@ -122,7 +147,7 @@ export function CinematicBullIntro() {
           }}
           onEnded={triggerReveal}
           onError={triggerReveal}
-          className="h-full w-full origin-top-left scale-[1.16] object-cover"
+          className="h-full w-full scale-[1.12] object-cover object-center"
         />
       </div>
 

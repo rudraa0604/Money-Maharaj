@@ -64,7 +64,7 @@ export default async function LocaleLayout({
     "@type": "FinancialService",
     name: siteConfig.brandName,
     legalName: siteConfig.legalName,
-    url: `${baseUrl}/${typedLocale}`,
+    url: typedLocale === "en" ? baseUrl : `${baseUrl}/hi`,
     logo: `${baseUrl}/logo.png`,
     telephone: siteConfig.contact.phoneDisplay,
     address: {

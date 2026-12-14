@@ -28,15 +28,22 @@ const PUBLIC_PATHS = [
 const WIDTHS = [360, 390, 768, 1280] as const;
 
 test.describe("Money Maharaj Full Website Audit", () => {
-  test("redirects root / to /hi and loads all 30 public pages without console, CSP, or network errors", async ({
+  test("opens root / directly in English with no prefix, shows Bull intro, and loads all 30 public pages without errors", async ({
     page,
   }) => {
     test.setTimeout(90000);
     const rootRes = await page.goto("/");
     expect(rootRes?.status()).toBe(200);
-    await page.waitForURL("**/hi");
+    expect(new URL(page.url()).pathname).toBe("/");
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(
+      page.getByRole("button", { name: "Enter Site" })
+    ).toBeVisible();
+    await expect(
+      page.locator("header").getByRole("button", { name: /Enquiry Form/i })
+    ).toHaveCount(0);
 
-    for (const locale of ["hi", "en"] as const) {
+    for (const locale of ["en", "hi"] as const) {
       for (const p of PUBLIC_PATHS) {
         const consoleErrors: string[] = [];
         const pageErrors: string[] = [];
@@ -56,7 +63,8 @@ test.describe("Money Maharaj Full Website Audit", () => {
         page.on("pageerror", onPageErr);
         page.on("response", onResponse);
 
-        const targetUrl = `/${locale}${p}`;
+        const targetUrl =
+          locale === "en" ? (p === "" ? "/" : p) : `/hi${p}`;
         const response = await page.goto(targetUrl, {
           waitUntil: "domcontentloaded",
         });
@@ -116,7 +124,7 @@ test.describe("Money Maharaj Full Website Audit", () => {
       .toBe("hi");
 
     await page.getByRole("button", { name: "EN", exact: true }).click();
-    await page.waitForURL("**/en");
+    await page.waitForURL((url) => url.pathname === "/");
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
       "Smart Investment. Better Future."
     );
@@ -128,7 +136,7 @@ test.describe("Money Maharaj Full Website Audit", () => {
       .getByRole("navigation", { name: "Mobile" })
       .getByRole("link", { name: "Contact" })
       .click();
-    await page.waitForURL("**/en/contact");
+    await page.waitForURL((url) => url.pathname === "/contact");
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
       "Contact Us"
     );
@@ -138,7 +146,7 @@ test.describe("Money Maharaj Full Website Audit", () => {
         .getByRole("link", { name: "Contact" })
     ).toHaveAttribute("aria-current", "page");
 
-    await page.goto("/en");
+    await page.goto("/");
     const secondFaqBtn = page.getByRole("button", {
       name: /Do you promise or guarantee returns/i,
     });
@@ -154,7 +162,7 @@ test.describe("Money Maharaj Full Website Audit", () => {
     test.setTimeout(60000);
 
     // Open service page and trigger Enquiry Form (wait for hydration)
-    await page.goto("/en/services/mutual-funds");
+    await page.goto("/services/mutual-funds");
     await page
       .locator("main")
       .getByRole("button", { name: "Enquiry Form" })
@@ -193,7 +201,7 @@ test.describe("Money Maharaj Full Website Audit", () => {
     );
 
     // Check Contact page retains WhatsApp number, direct link, channel link & map link
-    await page.goto("/en/contact", { waitUntil: "domcontentloaded" });
+    await page.goto("/contact", { waitUntil: "domcontentloaded" });
     await expect(page.locator("main")).toContainText("+91 75708 94518");
     await expect(page.locator("main")).toContainText(
       "rudrapratapchaurasiya86@gmail.com"
@@ -261,7 +269,7 @@ test.describe("Money Maharaj Full Website Audit", () => {
     }
 
     // Cookie consent banner + alternating service showcase What/Why Q&A check
-    await page.goto("/en");
+    await page.goto("/");
     const skipEn = page.getByRole("button", { name: /आगे बढ़ें|Enter Site/i });
     if (await skipEn.isVisible({ timeout: 1000 }).catch(() => false)) {
       await skipEn.click();
@@ -300,7 +308,7 @@ test.describe("Money Maharaj Full Website Audit", () => {
       "/hi",
       "/hi/services",
       "/hi/services/sahara-refund",
-      "/en/contact",
+      "/contact",
     ];
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 800 });
@@ -321,7 +329,13 @@ test.describe("Money Maharaj Full Website Audit", () => {
     page,
     request,
   }) => {
-    await page.goto("/en");
+    await page.goto("/");
+    const skipIntroBtn = page.getByRole("button", {
+      name: /आगे बढ़ें|Enter Site/i,
+    });
+    if (await skipIntroBtn.isVisible({ timeout: 1000 }).catch(() => false)) {
+      await skipIntroBtn.click();
+    }
     const adminFooterLink = page.locator("footer").getByRole("link", {
       name: "Admin Login",
     });

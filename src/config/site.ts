@@ -45,8 +45,8 @@ export const siteConfig = {
     startHourIst: 10,
     endHourIst: 19,
   },
-  locales: ["hi", "en"] as const,
-  defaultLocale: "hi" as const,
+  locales: ["en", "hi"] as const,
+  defaultLocale: "en" as const,
 } as const;
 
 export type Locale = (typeof siteConfig.locales)[number];

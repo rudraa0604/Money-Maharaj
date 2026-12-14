@@ -1,4 +1,4 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "@/i18n/routing";
 import { applySecurityHeaders } from "@/backend/services/security-headers";
@@ -47,22 +47,17 @@ export default function proxy(request: NextRequest) {
     pathname === "/sitemap.xml" ||
     pathname === "/robots.txt";
 
+  const isI18nRewritten = request.headers.get("x-mm-i18n-done") === "1";
+
   let response: NextResponse;
-  if (pathname === "/") {
-    const savedLocale = request.cookies.get("MM_LOCALE")?.value;
-    const targetLocale = savedLocale === "en" ? "en" : "hi";
-    const redirectUrl = request.nextUrl.clone();
-    redirectUrl.pathname = `/${targetLocale}`;
-    response = NextResponse.redirect(redirectUrl);
-  } else if (bypassI18n) {
+  if (bypassI18n || isI18nRewritten) {
     response = NextResponse.next({
       request: { headers: requestHeaders },
     });
   } else {
-    const i18nResponse = handleI18nRouting(request);
-    // Propagate x-nonce to Next.js server render when rewriting/continuing
-    i18nResponse.headers.set("x-middleware-request-x-nonce", nonce);
-    response = i18nResponse;
+    requestHeaders.set("x-mm-i18n-done", "1");
+    const i18nRequest = new NextRequest(request, { headers: requestHeaders });
+    response = handleI18nRouting(i18nRequest);
   }
 
   applySecurityHeaders({

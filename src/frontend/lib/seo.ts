@@ -22,7 +22,9 @@ export function buildPageMetadata({
 }): Metadata {
   const baseUrl = getSiteBaseUrl();
   const normalizedPath = path === "/" ? "" : path;
-  const canonicalUrl = `${baseUrl}/${locale}${normalizedPath}`;
+  const enUrl = normalizedPath ? `${baseUrl}${normalizedPath}` : `${baseUrl}/`;
+  const hiUrl = `${baseUrl}/hi${normalizedPath}`;
+  const canonicalUrl = locale === "en" ? enUrl : hiUrl;
 
   return {
     title,
@@ -31,8 +33,8 @@ export function buildPageMetadata({
     alternates: {
       canonical: canonicalUrl,
       languages: {
-        hi: `${baseUrl}/hi${normalizedPath}`,
-        en: `${baseUrl}/en${normalizedPath}`,
+        en: enUrl,
+        hi: hiUrl,
       },
     },
     openGraph: {

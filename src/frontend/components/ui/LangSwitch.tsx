@@ -27,19 +27,6 @@ export function LangSwitch({ className }: { className?: string }) {
     >
       <button
         type="button"
-        onClick={() => switchTo("hi")}
-        aria-pressed={locale === "hi"}
-        className={cn(
-          "rounded-full px-3 py-1 text-xs font-semibold transition-colors cursor-pointer sm:text-sm",
-          locale === "hi"
-            ? "bg-btn-primary text-on-btn-primary"
-            : "text-navy hover:bg-cream-alt"
-        )}
-      >
-        हिं
-      </button>
-      <button
-        type="button"
         onClick={() => switchTo("en")}
         aria-pressed={locale === "en"}
         className={cn(
@@ -50,6 +37,19 @@ export function LangSwitch({ className }: { className?: string }) {
         )}
       >
         EN
+      </button>
+      <button
+        type="button"
+        onClick={() => switchTo("hi")}
+        aria-pressed={locale === "hi"}
+        className={cn(
+          "rounded-full px-3 py-1 text-xs font-semibold transition-colors cursor-pointer sm:text-sm",
+          locale === "hi"
+            ? "bg-btn-primary text-on-btn-primary"
+            : "text-navy hover:bg-cream-alt"
+        )}
+      >
+        हिं
       </button>
     </div>
   );

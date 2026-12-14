@@ -6,7 +6,6 @@ import { Home, Info, LayoutGrid, PhoneCall } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { LangSwitch } from "./LangSwitch";
-import { EnquiryButton } from "./EnquiryButton";
 import { ScrollProgressBar } from "./ScrollProgressBar";
 import { cn } from "@/frontend/lib/utils";
 
@@ -172,11 +171,6 @@ export function Header() {
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <LangSwitch />
-          <EnquiryButton
-            size="sm"
-            label={tNav("enquiryShort")}
-            className="min-h-9 px-3 py-1.5 text-xs sm:min-h-10 sm:px-4 sm:text-sm"
-          />
         </div>
       </div>
 

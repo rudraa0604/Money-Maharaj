@@ -9,8 +9,8 @@ describe("Phase 1 site & services configuration", () => {
       "Complete Capital Market Consultancy Services"
     );
     expect(siteConfig.contact.whatsappDigits).toBe("917570894518");
-    expect(siteConfig.defaultLocale).toBe("hi");
-    expect(siteConfig.locales).toEqual(["hi", "en"]);
+    expect(siteConfig.defaultLocale).toBe("en");
+    expect(siteConfig.locales).toEqual(["en", "hi"]);
     expect(new URL(siteConfig.address.mapUrl).hostname).toBe("maps.app.goo.gl");
     expect(new URL(siteConfig.contact.whatsappChannelUrl).hostname).toBe(
       "whatsapp.com"

@@ -19,18 +19,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const servicePaths = servicesConfig.map((s) => `/services/${s.slug}`);
   const allPaths = [...staticPaths, ...servicePaths];
 
-  return allPaths.flatMap((path) =>
-    siteConfig.locales.map((locale) => ({
-      url: `${baseUrl}/${locale}${path}`,
+  return allPaths.flatMap((path) => {
+    const enUrl = path ? `${baseUrl}${path}` : `${baseUrl}/`;
+    const hiUrl = `${baseUrl}/hi${path}`;
+    return siteConfig.locales.map((locale) => ({
+      url: locale === "en" ? enUrl : hiUrl,
       lastModified,
       changeFrequency: path === "" ? ("weekly" as const) : ("monthly" as const),
       priority: path === "" ? 1.0 : path.startsWith("/services") ? 0.85 : 0.7,
       alternates: {
         languages: {
-          hi: `${baseUrl}/hi${path}`,
-          en: `${baseUrl}/en${path}`,
+          en: enUrl,
+          hi: hiUrl,
         },
       },
-    }))
-  );
+    }));
+  });
 }
