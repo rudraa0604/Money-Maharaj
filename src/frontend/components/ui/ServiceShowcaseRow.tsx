@@ -118,7 +118,7 @@ export function ServiceShowcaseRow({
       className="scroll-mt-24 overflow-hidden py-1"
     >
       <article ref={cardRef}>
-        <SpotlightCard className="border border-gold/25 bg-surface/95 p-5 shadow-gold-soft hover:border-gold/55 sm:p-7 lg:p-8">
+        <SpotlightCard className="rounded-[30px] border border-gold/25 bg-surface/95 p-5 shadow-gold-soft hover:border-gold/55 sm:rounded-[34px] sm:p-7 lg:p-8">
           <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
           {/* Visual column — alternates Left on even rows, Right on odd rows */}
           <div
@@ -127,11 +127,11 @@ export function ServiceShowcaseRow({
               isOddRow ? "lg:order-2" : "lg:order-1"
             )}
           >
-            <div className="animate-float-gentle relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-gold/30 bg-warm-white shadow-gold-soft">
+            <div className="animate-float-gentle relative aspect-[5/4] w-full overflow-hidden rounded-[26px] border border-gold/30 bg-warm-white shadow-gold-soft sm:rounded-[30px]">
               {visual}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-3 left-3 inline-flex items-center rounded-full border border-gold/40 bg-warm-white/90 px-3 py-1 text-xs font-extrabold tracking-wider text-gold backdrop-blur-sm"
+                className="pointer-events-none absolute top-3 left-3 z-30 inline-flex items-center rounded-full border border-gold/45 bg-surface/90 px-3 py-1 text-xs font-extrabold tracking-wider text-gold shadow-sm backdrop-blur-md"
               >
                 {stepNumber}
               </span>

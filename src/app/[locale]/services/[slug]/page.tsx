@@ -96,7 +96,7 @@ export default async function ServiceDetailPage({
           </div>
 
           <div className="lg:col-span-5">
-            <div className="aspect-[4/3] w-full overflow-hidden rounded-3xl border border-gold/30 bg-surface shadow-gold-soft sm:h-72 lg:h-80">
+            <div className="aspect-[5/4] w-full overflow-hidden rounded-[28px] border border-gold/30 bg-surface shadow-gold-soft sm:rounded-[32px]">
               <ServiceVisual
                 service={service}
                 alt={title}

@@ -56,7 +56,7 @@ export function ServiceCard({
     <Card className="group flex h-full flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-gold/60">
       <CardHeader className="pb-3">
         {visual3d ? (
-          <div className="mb-4 h-32 w-full overflow-hidden rounded-2xl bg-warm-white border border-gold/20">
+          <div className="mb-4 aspect-[5/4] w-full overflow-hidden rounded-[22px] border border-gold/25 bg-warm-white">
             {visual3d}
           </div>
         ) : null}
