@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { MapPin, Phone, Clock, ShieldAlert } from "lucide-react";
+import NextLink from "next/link";
+import { MapPin, Phone, Clock, ShieldAlert, Lock } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { siteConfig, type Locale } from "@/config/site";
@@ -135,11 +136,19 @@ export async function Footer({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="mt-6 border-t border-gold/25 pt-5 text-center text-xs text-muted-slate sm:text-left">
+        <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-gold/25 pt-5 text-center text-xs text-muted-slate sm:flex-row sm:text-left">
           <p>
             © {year} {siteConfig.legalName} ({siteConfig.brandName}).{" "}
             {tFooter("copyright")}
           </p>
+          <NextLink
+            href="/admin"
+            prefetch={false}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-gold/30 bg-surface px-3 py-1.5 text-xs font-semibold text-navy-soft transition-colors hover:border-gold/60 hover:text-navy"
+          >
+            <Lock className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+            <span>{tFooter("adminLogin")}</span>
+          </NextLink>
         </div>
       </div>
     </footer>

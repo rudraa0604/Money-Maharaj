@@ -321,6 +321,13 @@ test.describe("Money Maharaj Full Website Audit", () => {
     page,
     request,
   }) => {
+    await page.goto("/en");
+    const adminFooterLink = page.locator("footer").getByRole("link", {
+      name: "Admin Login",
+    });
+    await expect(adminFooterLink).toBeVisible();
+    await expect(adminFooterLink).toHaveAttribute("href", "/admin");
+
     await page.goto("/admin");
     await page.waitForURL("**/admin/login");
     await expect(

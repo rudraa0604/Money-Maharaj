@@ -145,7 +145,8 @@
     "disclaimerTitle": "Important Risk Disclaimer",
     "disclaimerEn": "Mutual fund investments are subject to market risks. Read all scheme related documents carefully. Past performance is not indicative of future returns. Insurance is the subject matter of solicitation.",
     "disclaimerHi": "म्यूचुअल फंड निवेश बाज़ार जोखिमों के अधीन हैं। योजना से जुड़े सभी दस्तावेज़ ध्यान से पढ़ें। पिछला प्रदर्शन भविष्य के रिटर्न का संकेत नहीं है। बीमा अनुरोध का विषय है।",
-    "copyright": "All rights reserved."
+    "copyright": "All rights reserved.",
+    "adminLogin": "Admin Login"
   },
   "services": {
     "share-market": {
