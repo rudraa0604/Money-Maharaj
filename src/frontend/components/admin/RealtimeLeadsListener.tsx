@@ -99,7 +99,7 @@ export function RealtimeLeadsListener() {
       </div>
       <Link
         href={`/admin/leads/${latest.id}`}
-        className="rounded-xl bg-green px-3 py-1.5 text-xs font-semibold text-white hover:bg-green/90"
+        className="rounded-xl bg-green px-3 py-1.5 text-xs font-semibold text-on-green hover:bg-green/90"
       >
         Open Lead
       </Link>

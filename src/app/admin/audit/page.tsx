@@ -25,7 +25,7 @@ export default async function AdminAuditPage() {
         </p>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-gold/25 bg-white shadow-gold-soft">
+      <div className="overflow-x-auto rounded-2xl border border-gold/25 bg-surface shadow-gold-soft">
         <table className="w-full min-w-[700px] text-left text-sm">
           <thead className="border-b border-gold/20 bg-cream-alt/70 text-xs uppercase text-navy">
             <tr>

@@ -28,7 +28,7 @@ export default async function AdminStaffPage() {
       <div className="grid gap-6 lg:grid-cols-12">
         <form
           action={createStaffAction}
-          className="space-y-4 rounded-2xl border border-gold/25 bg-white p-6 shadow-gold-soft lg:col-span-4"
+          className="space-y-4 rounded-2xl border border-gold/25 bg-surface p-6 shadow-gold-soft lg:col-span-4"
         >
           <h2 className="font-heading text-lg font-bold text-navy">
             Add Staff Member
@@ -98,13 +98,13 @@ export default async function AdminStaffPage() {
           </div>
           <button
             type="submit"
-            className="h-10 w-full rounded-xl bg-navy text-sm font-semibold text-white hover:bg-navy/90 cursor-pointer"
+            className="h-10 w-full rounded-xl bg-btn-primary text-sm font-semibold text-on-btn-primary hover:opacity-90 cursor-pointer"
           >
             Create Staff User
           </button>
         </form>
 
-        <div className="overflow-x-auto rounded-2xl border border-gold/25 bg-white shadow-gold-soft lg:col-span-8">
+        <div className="overflow-x-auto rounded-2xl border border-gold/25 bg-surface shadow-gold-soft lg:col-span-8">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-gold/20 bg-cream-alt/70 text-xs uppercase text-navy">
               <tr>
@@ -158,7 +158,7 @@ export default async function AdminStaffPage() {
                       </select>
                       <button
                         type="submit"
-                        className="h-8 rounded-lg bg-navy px-3 text-xs font-semibold text-white cursor-pointer"
+                        className="h-8 rounded-lg bg-btn-primary px-3 text-xs font-semibold text-on-btn-primary cursor-pointer"
                       >
                         Save
                       </button>

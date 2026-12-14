@@ -65,7 +65,7 @@ export default async function AdminAnalyticsPage() {
       </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-gold/25 bg-white p-6 shadow-gold-soft">
+        <div className="rounded-2xl border border-gold/25 bg-surface p-6 shadow-gold-soft">
           <h2 className="font-heading text-lg font-bold text-navy">
             Top Pages
           </h2>
@@ -88,7 +88,7 @@ export default async function AdminAnalyticsPage() {
           </ul>
         </div>
 
-        <div className="rounded-2xl border border-gold/25 bg-white p-6 shadow-gold-soft">
+        <div className="rounded-2xl border border-gold/25 bg-surface p-6 shadow-gold-soft">
           <h2 className="font-heading text-lg font-bold text-navy">
             WhatsApp Clicks by Service
           </h2>

@@ -18,13 +18,13 @@ export function KpiCard({
     default: "border-gold/25",
     gold: "border-gold/50",
     green: "border-green/35",
-    alert: "border-red-300 bg-red-50/50",
+    alert: "border-red-400/50 bg-red-500/10",
   }[tone];
 
   return (
     <div
       className={cn(
-        "rounded-2xl border bg-white p-5 shadow-gold-soft transition-shadow hover:shadow-md",
+        "rounded-2xl border bg-surface p-5 shadow-gold-soft transition-shadow hover:shadow-md",
         toneBorder
       )}
     >

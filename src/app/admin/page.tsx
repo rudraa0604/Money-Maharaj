@@ -136,14 +136,14 @@ export default async function AdminOverviewPage({
           </p>
         </div>
 
-        <div className="inline-flex rounded-xl border border-gold/30 bg-white p-1 text-xs font-semibold">
+        <div className="inline-flex rounded-xl border border-gold/30 bg-surface p-1 text-xs font-semibold">
           {([7, 30, 90] as const).map((d) => (
             <a
               key={d}
               href={`/admin?days=${d}`}
               className={`rounded-lg px-3 py-1.5 ${
                 days === d
-                  ? "bg-navy text-white"
+                  ? "bg-btn-primary text-on-btn-primary"
                   : "text-navy hover:bg-cream-alt"
               }`}
             >

@@ -125,7 +125,7 @@ function AdminLoginForm() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-warm-white px-4 py-12">
-      <div className="w-full max-w-md rounded-3xl border border-gold/35 bg-white p-8 shadow-gold-soft">
+      <div className="w-full max-w-md rounded-3xl border border-gold/35 bg-surface p-8 shadow-gold-soft">
         <div className="flex items-center gap-3">
           <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-cream-alt text-gold">
             {step === "credentials" ? (
@@ -199,7 +199,7 @@ function AdminLoginForm() {
             <button
               type="submit"
               disabled={busy}
-              className="h-11 w-full rounded-xl bg-navy text-sm font-semibold text-white transition-colors hover:bg-navy/90 disabled:opacity-50 cursor-pointer"
+              className="h-11 w-full rounded-xl bg-btn-primary text-sm font-semibold text-on-btn-primary transition-colors hover:opacity-90 disabled:opacity-50 cursor-pointer"
             >
               {busy ? "Signing in..." : "Sign In"}
             </button>
@@ -248,7 +248,7 @@ function AdminLoginForm() {
             <button
               type="submit"
               disabled={busy}
-              className="h-11 w-full rounded-xl bg-green text-sm font-semibold text-white transition-colors hover:bg-green/90 disabled:opacity-50 cursor-pointer"
+              className="h-11 w-full rounded-xl bg-green text-sm font-semibold text-on-green transition-colors hover:bg-green/90 disabled:opacity-50 cursor-pointer"
             >
               {busy ? "Verifying..." : "Verify & Enter Dashboard"}
             </button>

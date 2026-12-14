@@ -68,7 +68,7 @@ export function AdminShell({
 
   return (
     <div className="min-h-screen bg-warm-white text-navy-soft">
-      <header className="sticky top-0 z-30 border-b border-gold/25 bg-white/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-30 border-b border-gold/25 bg-surface/95 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
           <div className="flex items-center gap-4">
             <Link
@@ -112,7 +112,7 @@ export function AdminShell({
                 onClick={() => setLang("hi")}
                 className={cn(
                   "rounded-full px-2.5 py-1 cursor-pointer",
-                  lang === "hi" ? "bg-navy text-white" : "text-navy"
+                  lang === "hi" ? "bg-btn-primary text-on-btn-primary" : "text-navy"
                 )}
               >
                 हिं
@@ -122,7 +122,7 @@ export function AdminShell({
                 onClick={() => setLang("en")}
                 className={cn(
                   "rounded-full px-2.5 py-1 cursor-pointer",
-                  lang === "en" ? "bg-navy text-white" : "text-navy"
+                  lang === "en" ? "bg-btn-primary text-on-btn-primary" : "text-navy"
                 )}
               >
                 EN
@@ -132,7 +132,7 @@ export function AdminShell({
             <button
               type="button"
               onClick={handleSignOut}
-              className="hidden items-center gap-1.5 rounded-xl border border-gold/30 bg-white px-3 py-1.5 text-xs font-semibold text-navy hover:bg-cream-alt sm:inline-flex cursor-pointer"
+              className="hidden items-center gap-1.5 rounded-xl border border-gold/30 bg-warm-white px-3 py-1.5 text-xs font-semibold text-navy hover:bg-cream-alt sm:inline-flex cursor-pointer"
             >
               <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{t.nav.signOut}</span>
@@ -150,7 +150,7 @@ export function AdminShell({
         </div>
 
         {mobileOpen && (
-          <div className="border-t border-gold/20 bg-white px-4 py-3 md:hidden">
+          <div className="border-t border-gold/20 bg-surface px-4 py-3 md:hidden">
             <nav className="flex flex-col gap-1">
               {links.map((item) => (
                 <Link

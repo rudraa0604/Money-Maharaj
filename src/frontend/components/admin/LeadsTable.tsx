@@ -180,7 +180,7 @@ export function LeadsTable({
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-3 rounded-2xl border border-gold/25 bg-white p-4 shadow-gold-soft sm:grid-cols-2 lg:grid-cols-6">
+      <div className="grid gap-3 rounded-2xl border border-gold/25 bg-surface p-4 shadow-gold-soft sm:grid-cols-2 lg:grid-cols-6">
         <div className="relative lg:col-span-2">
           <Search
             className="pointer-events-none absolute top-3 left-3 h-4 w-4 text-muted-slate"
@@ -273,7 +273,7 @@ export function LeadsTable({
           <div className="flex items-center justify-end lg:col-span-3">
             <a
               href={exportUrl}
-              className="inline-flex h-10 items-center gap-2 rounded-xl bg-navy px-4 text-sm font-semibold text-white hover:bg-navy/90"
+              className="inline-flex h-10 items-center gap-2 rounded-xl bg-btn-primary px-4 text-sm font-semibold text-on-btn-primary hover:opacity-90"
             >
               <Download className="h-4 w-4" aria-hidden="true" />
               <span>Export CSV</span>
@@ -282,7 +282,7 @@ export function LeadsTable({
         ) : null}
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-gold/25 bg-white shadow-gold-soft">
+      <div className="overflow-x-auto rounded-2xl border border-gold/25 bg-surface shadow-gold-soft">
         <table className="w-full min-w-[760px] text-left text-sm">
           <thead className="sticky top-0 border-b border-gold/20 bg-cream-alt/70 text-xs uppercase tracking-wide text-navy">
             {table.getHeaderGroups().map((headerGroup) => (
@@ -344,7 +344,7 @@ export function LeadsTable({
             type="button"
             disabled={!table.getCanPreviousPage()}
             onClick={() => table.previousPage()}
-            className="rounded-xl border border-gold/30 bg-white px-3 py-1.5 font-semibold text-navy disabled:opacity-40 cursor-pointer"
+            className="rounded-xl border border-gold/30 bg-surface px-3 py-1.5 font-semibold text-navy disabled:opacity-40 cursor-pointer"
           >
             Previous
           </button>
@@ -352,7 +352,7 @@ export function LeadsTable({
             type="button"
             disabled={!table.getCanNextPage()}
             onClick={() => table.nextPage()}
-            className="rounded-xl border border-gold/30 bg-white px-3 py-1.5 font-semibold text-navy disabled:opacity-40 cursor-pointer"
+            className="rounded-xl border border-gold/30 bg-surface px-3 py-1.5 font-semibold text-navy disabled:opacity-40 cursor-pointer"
           >
             Next
           </button>
