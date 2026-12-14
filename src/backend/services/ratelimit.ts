@@ -16,11 +16,10 @@ const cachedLimiters = new Map<string, Ratelimit>();
 function getRedisClient(): Redis | null {
   if (cachedRedis !== undefined) return cachedRedis;
   const env = getServerEnv();
-  if (env.UPSTASH_REDIS_REST_URL && env.UPSTASH_REDIS_REST_TOKEN) {
-    cachedRedis = new Redis({
-      url: env.UPSTASH_REDIS_REST_URL,
-      token: env.UPSTASH_REDIS_REST_TOKEN,
-    });
+  const url = env.UPSTASH_REDIS_REST_URL ?? env.KV_REST_API_URL;
+  const token = env.UPSTASH_REDIS_REST_TOKEN ?? env.KV_REST_API_TOKEN;
+  if (url && token) {
+    cachedRedis = new Redis({ url, token });
   } else {
     cachedRedis = null;
   }

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { getServerEnv } from "@/backend/config/env";
 import { appendLocalEvent, getLocalAnalyticsSalt } from "@/backend/db/local-db";
@@ -58,11 +59,7 @@ export async function POST(request: Request) {
     }
 
     const env = getServerEnv();
-    if (
-      !env.NEXT_PUBLIC_SUPABASE_URL ||
-      !env.SUPABASE_SERVICE_ROLE_KEY ||
-      !env.ANALYTICS_SALT
-    ) {
+    if (!env.NEXT_PUBLIC_SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) {
       const localSalt = env.ANALYTICS_SALT ?? getLocalAnalyticsSalt();
       const visitorHash = computeVisitorHash({
         ip,
@@ -82,10 +79,16 @@ export async function POST(request: Request) {
       );
     }
 
+    const analyticsSalt =
+      env.ANALYTICS_SALT ??
+      createHash("sha256")
+        .update(`${env.SUPABASE_SERVICE_ROLE_KEY}|mm-analytics`)
+        .digest("hex");
+
     const visitorHash = computeVisitorHash({
       ip,
       userAgent,
-      salt: env.ANALYTICS_SALT,
+      salt: analyticsSalt,
     });
 
     const supabase = createServiceRoleClient();

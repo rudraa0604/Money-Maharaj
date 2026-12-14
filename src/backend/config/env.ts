@@ -15,6 +15,8 @@ const serverEnvSchema = z.object({
   ANALYTICS_SALT: z.string().min(16).optional(),
   UPSTASH_REDIS_REST_URL: z.string().url().optional(),
   UPSTASH_REDIS_REST_TOKEN: z.string().min(1).optional(),
+  KV_REST_API_URL: z.string().url().optional(),
+  KV_REST_API_TOKEN: z.string().min(1).optional(),
   RESEND_API_KEY: z.string().min(1).optional(),
   OWNER_ALERT_EMAIL: z.string().email().optional(),
   CRON_SECRET: z.string().min(16).optional(),
