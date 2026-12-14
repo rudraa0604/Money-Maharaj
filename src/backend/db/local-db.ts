@@ -117,7 +117,7 @@ export function appendLocalEnquiry(input: {
   let contact = db.contacts.find((c) => c.wa_id === input.waId);
   if (!contact) {
     contact = {
-      id: `local-contact-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      id: `local-contact-${Date.now()}-${randomBytes(4).toString("hex")}`,
       wa_id: input.waId,
       name: input.name,
       language: input.language,
@@ -135,7 +135,7 @@ export function appendLocalEnquiry(input: {
   }
 
   const lead: DatabaseLead = {
-    id: `local-lead-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    id: `local-lead-${Date.now()}-${randomBytes(4).toString("hex")}`,
     contact_id: contact.id,
     service: input.service,
     intent: "call_back",
