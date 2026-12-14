@@ -251,7 +251,7 @@ test.describe("Money Maharaj Full Website Audit", () => {
       "mutual-funds.webp",
       "gold-silver.webp",
       "health-insurance.webp",
-      "life-insurance.webp",
+      "life-insurance-v2.webp",
       "general-insurance.webp",
       "csc-services.webp",
       "sahara-refund.webp",

@@ -74,7 +74,7 @@ export const servicesConfig: readonly ServiceConfig[] = [
     icon: "ShieldCheck",
     object3dId: "shield-life",
     accentTone: "navy",
-    image: "/services/life-insurance.webp",
+    image: "/services/life-insurance-v2.webp",
     imageFit: "contain",
   },
   {
