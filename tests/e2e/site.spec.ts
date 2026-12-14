@@ -147,7 +147,7 @@ test.describe("Money Maharaj Full Website Audit", () => {
     await expect(secondFaqBtn).toHaveAttribute("aria-expanded", "true");
   });
 
-  test("submits Enquiry Form modal, shows 24-72h confirmation popup, and checks Contact WhatsApp + SEO", async ({
+  test("submits Enquiry Form modal, shows 24h confirmation popup, and checks Contact WhatsApp + SEO", async ({
     page,
     request,
   }) => {
@@ -176,7 +176,7 @@ test.describe("Money Maharaj Full Website Audit", () => {
     await dialog.locator('input[type="checkbox"]').check();
     await dialog.getByRole("button", { name: "Submit Enquiry" }).click();
 
-    await expect(dialog).toContainText("24 to 72 hours");
+    await expect(dialog).toContainText("within 24 hours");
     await dialog.getByRole("button", { name: "Close" }).click();
     await expect(dialog).toBeHidden();
 
@@ -267,6 +267,9 @@ test.describe("Money Maharaj Full Website Audit", () => {
       await skipEn.click();
     }
     const shareRow = page.locator("#service-share-market");
+    await expect(
+      page.locator("main").getByText("We'll Contact You Within 24 Hours", { exact: false }).first()
+    ).toBeVisible();
     await shareRow.scrollIntoViewIfNeeded();
     await expect(shareRow).toContainText("What is the Share Market?");
     await expect(shareRow).toContainText("Why understand the Share Market?");

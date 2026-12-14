@@ -45,13 +45,13 @@
     "floatingEnquiryLabel": "Enquiry Form"
   },
   "hero": {
-    "badge": "Saidpur, Ghazipur • Callback in 24–72 Hours",
+    "badge": "Saidpur, Ghazipur • We'll Contact You Within 24 Hours",
     "headline": "Smart Investment. Better Future.",
     "subline": "Mutual funds, shares, gold, insurance and all CSC services. One trusted place.",
     "primaryCta": "Enquiry Form",
     "channelCta": "Join WhatsApp Channel",
     "secondaryCta": "See services",
-    "note": "Simple language guidance • No online payments • Team callback in 24–72 hours",
+    "note": "Simple language guidance • No online payments • We'll contact you within 24 hours",
     "imageAlt": "Money Maharaj strategic investment and financial growth illustration"
   },
   "trust": {
@@ -66,7 +66,7 @@
   "servicesSection": {
     "eyebrow": "Our 8 Core Services",
     "title": "Simple, Trusted Help for Every Financial & CSC Need",
-    "subtitle": "Scroll down to explore each service line by line — what it is, why it matters, and tap Enquiry Form for a callback within 24–72 hours."
+    "subtitle": "Scroll down to explore each service line by line — what it is, why it matters, and tap Enquiry Form — we'll contact you within 24 hours."
   },
   "howItWorks": {
     "eyebrow": "How It Works",
@@ -84,8 +84,8 @@
       },
       {
         "step": "03",
-        "title": "Callback in 24–72 Hours",
-        "description": "Our team will contact you within 24 to 72 hours with clear, simple-language guidance."
+        "title": "We'll Contact You Within 24 Hours",
+        "description": "Our team will contact you within 24 hours with clear, simple-language guidance."
       }
     ]
   },
@@ -125,7 +125,7 @@
       },
       {
         "q": "When will your team contact me after submitting the Enquiry Form?",
-        "a": "Our team will contact you within 24 to 72 hours during working hours (Monday to Saturday, 10:00 AM to 7:00 PM IST)."
+        "a": "We'll contact you within 24 hours during working hours (Monday to Saturday, 10:00 AM to 7:00 PM IST)."
       },
       {
         "q": "Should I enter OTP, PAN, or Aadhaar details in the form?",
@@ -135,7 +135,7 @@
   },
   "finalCta": {
     "title": "Submit Your Enquiry in 30 Seconds",
-    "subtitle": "Fill in the simple Enquiry Form and our team will contact you within 24 to 72 hours.",
+    "subtitle": "Fill in the simple Enquiry Form and we'll contact you within 24 hours.",
     "button": "Open Enquiry Form"
   },
   "footer": {
@@ -347,18 +347,18 @@
   },
   "contactPage": {
     "title": "Contact Us",
-    "subtitle": "Submit our Enquiry Form (our team contacts you within 24–72 hours), message us on WhatsApp, or visit our Saidpur office.",
+    "subtitle": "Submit our Enquiry Form (we'll contact you within 24 hours), message us on WhatsApp, or visit our Saidpur office.",
     "whatsappTitle": "WhatsApp Number & Channel",
     "whatsappBody": "You can message our official WhatsApp number directly or follow our WhatsApp Channel for updates.",
     "whatsappChannelCta": "Join WhatsApp Channel",
     "whatsappChannelPending": "WhatsApp Channel link coming soon",
     "enquiryTitle": "Submit an Enquiry Form",
-    "enquiryBody": "Share your basic contact details (name, mobile, district, state, and preferred time) — our team will call within 24 to 72 hours.",
+    "enquiryBody": "Share your basic contact details (name, mobile, district, state, and preferred time) — we'll contact you within 24 hours.",
     "mapCta": "Open in Google Maps"
   },
   "enquiryForm": {
     "title": "Service Enquiry Form",
-    "subtitle": "Share basic details — our team will contact you within 24 to 72 hours.",
+    "subtitle": "Share basic details — we'll contact you within 24 hours.",
     "closeLabel": "Close enquiry form",
     "safetyWarning": "Safety reminder: Never enter PAN, Aadhaar number, OTP, password, or bank/card details.",
     "otherService": "Other / General Enquiry",
@@ -400,7 +400,7 @@
     "submitting": "Submitting...",
     "genericError": "Please check all required fields and consent.",
     "successTitle": "Enquiry Received!",
-    "successMessage": "Thank you! Our team will contact you within 24 to 72 hours.",
+    "successMessage": "Thank you! We'll contact you within 24 hours.",
     "doneButton": "Close"
   },
   "privacyPage": {
