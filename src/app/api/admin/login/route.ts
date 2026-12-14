@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { checkRateLimit } from "@/backend/services/ratelimit";
 import { verifySameOriginRequest } from "@/backend/admin/csrf";
+import { prepareAdminMfa } from "@/backend/admin/mfa";
 import { createUserServerClient } from "@/backend/db/supabase/user";
 
 const loginSchema = z
@@ -84,6 +85,27 @@ export async function POST(request: Request) {
           ? "verify"
           : "setup"
         : "ok";
+
+    let mfaPayload: {
+      factorId?: string;
+      qrCode?: string;
+      secret?: string;
+    } = {};
+
+    if (mfaState === "setup" || mfaState === "verify") {
+      const prepared = await prepareAdminMfa(supabase);
+      mfaPayload = {
+        factorId: prepared.factorId,
+        qrCode: prepared.qrCode,
+        secret: prepared.secret,
+      };
+      return NextResponse.json({
+        ok: true,
+        role: profile.role,
+        mfaState: prepared.mode,
+        ...mfaPayload,
+      });
+    }
 
     return NextResponse.json({
       ok: true,

@@ -3,7 +3,6 @@
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Lock, ShieldCheck } from "lucide-react";
-import { createBrowserSupabaseClient } from "@/frontend/lib/supabase-browser";
 
 function AdminLoginForm() {
   const router = useRouter();
@@ -29,33 +28,41 @@ function AdminLoginForm() {
 
   useEffect(() => {
     if (step !== "mfa-setup" && step !== "mfa-verify") return;
-    if (
-      !process.env.NEXT_PUBLIC_SUPABASE_URL ||
-      !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-    ) {
-      return;
-    }
+    if (factorId && (step !== "mfa-setup" || qrCode)) return;
 
-    const supabase = createBrowserSupabaseClient();
+    let cancelled = false;
     const prepareMfa = async () => {
-      if (step === "mfa-verify") {
-        const { data } = await supabase.auth.mfa.listFactors();
-        const verified = data?.totp?.find((f) => f.status === "verified");
-        if (verified) setFactorId(verified.id);
-      } else if (step === "mfa-setup") {
-        const { data, error: enrollErr } = await supabase.auth.mfa.enroll({
-          factorType: "totp",
-          friendlyName: "Money Maharaj Authenticator",
-        });
-        if (!enrollErr && data) {
-          setFactorId(data.id);
-          setQrCode(data.totp.qr_code);
-          setSecret(data.totp.secret);
+      try {
+        const res = await fetch("/api/admin/mfa", { method: "GET" });
+        const data = (await res.json()) as {
+          ok?: boolean;
+          mode?: "setup" | "verify";
+          factorId?: string;
+          qrCode?: string;
+          secret?: string;
+          error?: string;
+        };
+        if (cancelled) return;
+        if (!res.ok || !data.ok || !data.factorId) {
+          setError(data.error ?? "Unable to load authenticator QR code.");
+          return;
+        }
+        setStep(data.mode === "verify" ? "mfa-verify" : "mfa-setup");
+        setFactorId(data.factorId);
+        setQrCode(data.qrCode ?? null);
+        setSecret(data.secret ?? null);
+      } catch {
+        if (!cancelled) {
+          setError("Unable to load authenticator setup. Please sign in again.");
         }
       }
     };
     void prepareMfa();
-  }, [step]);
+
+    return () => {
+      cancelled = true;
+    };
+  }, [step, factorId, qrCode]);
 
   const handleCredentialsSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -71,6 +78,9 @@ function AdminLoginForm() {
         ok?: boolean;
         error?: string;
         mfaState?: "ok" | "setup" | "verify";
+        factorId?: string;
+        qrCode?: string;
+        secret?: string;
       };
 
       if (!res.ok || !data.ok) {
@@ -79,10 +89,14 @@ function AdminLoginForm() {
       }
 
       if (data.mfaState === "setup") {
+        setFactorId(data.factorId ?? null);
+        setQrCode(data.qrCode ?? null);
+        setSecret(data.secret ?? null);
         setStep("mfa-setup");
         return;
       }
       if (data.mfaState === "verify") {
+        setFactorId(data.factorId ?? null);
         setStep("mfa-verify");
         return;
       }
@@ -99,19 +113,23 @@ function AdminLoginForm() {
   const handleMfaSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!factorId) {
-      setError("Authenticator factor unavailable");
+      setError("Authenticator factor unavailable. Please sign in again.");
       return;
     }
     setError(null);
     setBusy(true);
     try {
-      const supabase = createBrowserSupabaseClient();
-      const { error: verifyErr } = await supabase.auth.mfa.challengeAndVerify({
-        factorId,
-        code: totpCode.trim(),
+      const res = await fetch("/api/admin/mfa", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          factorId,
+          code: totpCode.trim(),
+        }),
       });
-      if (verifyErr) {
-        setError("Invalid authenticator code. Please try again.");
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+      if (!res.ok || !data.ok) {
+        setError(data.error ?? "Invalid authenticator code. Please try again.");
         return;
       }
       router.replace("/admin");
@@ -206,23 +224,29 @@ function AdminLoginForm() {
           </form>
         ) : (
           <form onSubmit={handleMfaSubmit} className="mt-6 space-y-4">
-            {step === "mfa-setup" && qrCode ? (
-              <div className="space-y-3 rounded-2xl border border-gold/25 bg-warm-white p-4 text-center">
-                <p className="text-xs font-medium text-navy-soft">
-                  Scan this QR code in Google Authenticator / Authy:
-                </p>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={qrCode}
-                  alt="TOTP MFA QR Code"
-                  className="mx-auto h-40 w-40 rounded-xl bg-white p-2"
-                />
-                {secret ? (
-                  <p className="break-all text-[11px] text-muted-slate">
-                    Manual key: {secret}
+            {step === "mfa-setup" ? (
+              qrCode ? (
+                <div className="space-y-3 rounded-2xl border border-gold/25 bg-warm-white p-4 text-center">
+                  <p className="text-xs font-medium text-navy-soft">
+                    Scan this QR code in Google Authenticator / Authy:
                   </p>
-                ) : null}
-              </div>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={qrCode}
+                    alt="TOTP MFA QR Code"
+                    className="mx-auto h-40 w-40 rounded-xl bg-white p-2"
+                  />
+                  {secret ? (
+                    <p className="break-all text-[11px] text-muted-slate">
+                      Manual key: {secret}
+                    </p>
+                  ) : null}
+                </div>
+              ) : (
+                <div className="rounded-2xl border border-gold/25 bg-warm-white p-4 text-center text-xs text-muted-slate">
+                  Loading Authenticator QR code...
+                </div>
+              )
             ) : null}
 
             <div>
